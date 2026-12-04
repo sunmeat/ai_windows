@@ -230,6 +230,15 @@ function CertificationNotes() {
   const text = (Object.keys(labels) as (keyof typeof labels)[]).map(key => `${labels[key]}\n${body[key].trim() || `[${labels[key]}]`}`).join("\n\n");
   return <div className="work-grid"><div className="form-stack"><Select label="Мова нотатки" value={language} set={setLanguage} options={[["uk","Українська"],["en","English"]]}/>
     {(Object.keys(labels) as (keyof typeof labels)[]).map(key => <Field key={key} label={labels[key]} value={body[key]} set={value => setBody(previous => ({ ...previous, [key]: value }))} multiline={key !== "url"} />)}
+    <div><button className="button quiet" type="button" onClick={() => setBody(previous => ({ ...previous, ...(language === "uk" ? {
+      steps: "Відкрий застосунок. Додай справу «Перевірити реліз», признач категорію, знайди справу через пошук і познач її виконаною. Закрий і відкрий застосунок повторно. Після першого запуску повтори дії без мережі.",
+      access: "Базові «Мої справи» відкриваються без входу.",
+      requirements: "Для першого запуску потрібен інтернет. Справи зберігаються локально.",
+    } : {
+      steps: "Launch the app. Add a task named Review release, assign a category, find it using search, and mark it complete. Close and reopen the app. After the first launch, repeat the actions offline.",
+      access: "The basic My Tasks app opens without an account.",
+      requirements: "An internet connection is required for the first launch. Tasks are stored locally.",
+    }) }))}>Підставити приклад «Мої справи»</button></div>
     <p>Додай лише спосіб отримання доступу. Пароль внось у відповідний захищений канал Microsoft.</p>
   </div><div><h2>Нотатка для перевірки</h2><pre className="code-output">{text}</pre><CopyButton value={text}/></div></div>;
 }

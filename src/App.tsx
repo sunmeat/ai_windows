@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CodeXml, Compass, Download, Globe2, House, Layers3, Menu, Monitor, Moon, Search, Store, Sun, Terminal, Wrench, X } from "lucide-react";
 import { marked } from "marked";
 import { faq, glossary, groups, issues, lessons, prompts } from "./content";
 import { sources } from "./content/sources";
 import { CacheDemo, ToolsPage, tools } from "./tools";
-import { IssueLibrary, normalize, PromptLibrary, ReferencePage, references } from "./library";
+import { IssueLibrary, normalize, PromptLibrary, ReferencePage, quiz, references, terms } from "./library";
 import { Flow, useStored } from "./shared";
 
 const base = import.meta.env.BASE_URL;
@@ -52,10 +52,20 @@ function Sidebar({ route, done, mobile, close }: { route: string; done: number[]
   const percent = Math.round(done.length / lessons.length * 100);
   const [openGroups, setOpenGroups] = useState<string[]>(() => groups.filter((group, index) => selectedId ? selectedId >= group.range[0] && selectedId <= group.range[1] : index === 0).map(group => group.short));
   const activeGroup = lessons[selectedId - 1]?.group.short;
+  const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (activeGroup) setOpenGroups(previous => previous.includes(activeGroup) ? previous : [...previous, activeGroup]);
   }, [activeGroup]);
-  return <aside className={`sidebar ${mobile ? "open" : ""}`} id="sidebar">
+  useEffect(() => {
+    const root = panel.current;
+    const current = root?.querySelector("[aria-current=page]");
+    if (!root?.clientHeight || !current) return;
+    const bounds = root.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.top < bounds.top) root.scrollTop += item.top - bounds.top;
+    else if (item.bottom > bounds.bottom) root.scrollTop += item.bottom - bounds.bottom;
+  }, [route, openGroups, mobile]);
+  return <aside ref={panel} className={`sidebar ${mobile ? "open" : ""}`} id="sidebar">
     <nav aria-label="Меню курсу">
       <div className="nav-label">Навігація</div>
       {navigation.map(({ href, label, icon: Icon }) => {
@@ -120,7 +130,7 @@ function Home({ done, last }: { done: number[]; last: number }) {
       <p>Від першого промпту до власного застосунку для Windows. Створи його з вебпроєкту, встанови й обери спосіб публікації.</p>
       <div className="actions"><a className="button primary" href={`#lesson/${last || 1}`}>{last ? "Продовжити навчання" : "Почати навчання"} <ArrowRight size={18}/></a>
         <a className="button secondary" href="#lesson/14">Перейти до публікації</a></div>
-      <div className="hero-benefits"><span><Check size={15}/>Без нативного коду</span><span><Check size={15}/>Без обов’язкової Visual Studio</span></div>
+      <div className="hero-benefits"><span><Check size={15}/>Без нативного коду</span><span><Check size={15}/>Без обов’язкової Visual Studio</span><span><Check size={15}/>Безкоштовний старт за умовами сервісів</span></div>
     </div><img className="hero-illustration" src={base + "hero.svg"} width="540" height="410" alt="Схема шляху від вебзастосунку Vercel через PWA до вікна Windows і Microsoft Store"/></section>
     <div className="feature-strip"><span><BookOpen size={18}/><strong>24</strong> розділи</span><span><Wrench size={18}/><strong>10</strong> інструментів</span><span><Terminal size={18}/><strong>{prompts.length}</strong> промпти</span></div>
     <section className="routes-section"><div className="section-head"><div><p className="eyebrow">Встановлення та поширення</p><h2>Обери свій маршрут</h2></div>
@@ -167,12 +177,14 @@ function LessonPage({ id, done, onMark }: { id: number; done: number[]; onMark: 
 }
 
 const searchIndex = [
-  ...lessons.map(lesson => ({ title: lesson.title, type: `Розділ ${lessonLabel(lesson.id)}`, body: lesson.description + " " + lesson.body, link: `#lesson/${lesson.id}` })),
+  ...lessons.map(lesson => ({ title: lesson.title, type: `Розділ ${lessonLabel(lesson.id)}`, body: lesson.description + " " + lesson.body + " " + lesson.flow.flat().join(" "), link: `#lesson/${lesson.id}` })),
   ...tools.map(tool => ({ title: tool.title, type: "Інструмент", body: tool.description, link: `#tools/${tool.id}` })),
   ...prompts.map(prompt => ({ title: prompt.title, type: "Промпт", body: prompt.body, link: `#prompts/${prompt.id}` })),
   ...issues.map((issue, index) => ({ title: issue.title, type: "Сертифікація", body: `${issue.symptom} ${issue.cause} ${issue.check} ${issue.fix}`, link: `#lesson/23/issue-${index + 1}` })),
   ...glossary.map(([title, body]) => ({ title, type: "Глосарій", body, link: "#reference/glossary" })),
   ...faq.map(([title, body], index) => ({ title, type: "FAQ", body, link: `#reference/faq/faq-${index + 1}` })),
+  ...quiz.map(([title, ...answers]) => ({ title, type: "Фінальний тест", body: answers.join(" "), link: "#reference/quiz" })),
+  { title: "Умови користування", type: "Шаблон", body: terms, link: "#reference/templates" },
   ...references.map(item => ({ title: item.title, type: "Довідка", body: item.id === "checklists" ? "Витрати домен хостинг тариф Vercel Hobby монетизація AI API база даних підпис Microsoft акаунт" : item.title, link: `#reference/${item.id}` })),
   ...Object.values(sources).map(([title, body]) => ({ title, type: "Джерело", body, link: body })),
 ];

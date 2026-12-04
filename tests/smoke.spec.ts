@@ -153,6 +153,7 @@ test("listing, privacy, certification notes, readiness, routes and quiz", async 
 test("Chromium PWA installation and offline reload in a regular profile", async ({ baseURL }) => {
   const profile = await mkdtemp(join(tmpdir(), "windows-ai-lab-pwa-"));
   const context = await chromium.launchPersistentContext(profile, {
+    channel: "chromium",
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
     ignoreHTTPSErrors: process.env.LAB_IGNORE_HTTPS === "1",
   });
