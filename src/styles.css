@@ -318,3 +318,48 @@ footer a { display: inline-flex; align-items: center; gap: 4px; text-decoration:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Shared lab navigation and responsive reading */
+.lab-switch { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lab-switch .sibling-link { gap: 8px; justify-content: start; border-radius: 9px; min-height: 46px; padding: 6px; }
+.lab-switch .sibling-link:hover { background: var(--soft); }
+.lab-switch .sibling-link > span:nth-child(2) { flex: 1; min-width: 0; }
+.lab-switch strong, .lab-switch small { display: block; }
+.lab-switch small { color: var(--muted); font-size: .77rem; }
+.lab-symbol { display: grid; place-items: center; border-radius: 8px; width: 31px; height: 31px; flex: none; }
+.lab-symbol.android { background: #dff2e4; color: #176148; }
+.lab-symbol.firebase { background: #ffe8cb; color: #934014; }
+.sidebar { scrollbar-gutter: stable; overscroll-behavior: contain; }
+.hero { min-height: clamp(315px, 30vw, 410px); padding: clamp(21px, 3.1vw, 40px); background: linear-gradient(140deg, var(--hero-a) 12%, var(--hero-b) 67%, var(--hero-c)); }
+.hero-illustration { width: 108%; margin: -24px -4% -21px; justify-self: center; max-width: 570px; }
+.feature-strip { margin-bottom: 26px; }
+.path-card { background: linear-gradient(145deg, var(--surface) 56%, var(--soft)); }
+.path-card.store { background: linear-gradient(145deg, var(--surface) 56%, var(--purple-soft)); }
+.path-card a, .curriculum-card .text-link { min-height: 36px; }
+.tool-card:hover, .path-card:focus-within, .curriculum-card:focus-within { border-color: var(--blue); }
+.table-scroll { overflow: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; }
+.prose .table-scroll table { margin: 0; }
+.prose .table-scroll th:first-child, .prose .table-scroll td:first-child { border-inline-start: 0; }
+.prose .table-scroll th:last-child, .prose .table-scroll td:last-child { border-inline-end: 0; }
+.prose .table-scroll thead th { border-top: 0; }
+.prose .table-scroll tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 900px) {
+  .prose .table-scroll table { min-width: 510px; font-size: .9rem; }
+}
+@media (max-width: 740px) {
+  .hero { min-height: 0; }
+  .mobile-button, .top-actions .button { min-height: 42px; }
+  .sidebar.open { box-shadow: 16px 0 34px #13244034; }
+}
+@media (max-width: 510px) {
+  .hero h1 { font-size: clamp(2.4rem, 10.7vw, 3.3rem); }
+  .hero-illustration { width: min(89%, 280px); margin: 3px auto -12px; }
+  .hero-benefits { margin-top: 12px; }
+  .feature-strip { margin-bottom: 21px; }
+  .lesson-end .actions { gap: 6px; }
+  .lesson-end .button { padding-inline: 9px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .path-card, .curriculum-card { transition: border-color 140ms ease; }
+  .path-card:hover, .curriculum-card:hover { border-color: var(--blue); }
+}

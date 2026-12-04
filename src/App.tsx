@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CodeXml, Compass, Download, Globe2, House, Layers3, Menu, Monitor, Moon, Search, Store, Sun, Terminal, Wrench, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CodeXml, Compass, Database, Download, Globe2, House, Layers3, Menu, Monitor, Moon, Search, Smartphone, Store, Sun, Terminal, Wrench, X } from "lucide-react";
 import { marked } from "marked";
 import { faq, glossary, groups, issues, lessons, prompts } from "./content";
 import { sources } from "./content/sources";
@@ -87,7 +87,11 @@ function Sidebar({ route, done, mobile, close }: { route: string; done: number[]
       })}
     </nav>
     <div className="nav-progress"><div><span>Твій прогрес</span><strong>{percent}%</strong></div><progress value={done.length} max={lessons.length} aria-label="Прогрес курсу"/><small>{done.length} із {lessons.length} розділів</small></div>
-    <a className="sibling-link" href="https://sunmeat.github.io/ai_android/">Android AI Lab <ArrowUpRight size={15}/></a>
+    <nav className="lab-switch" aria-label="Інші лабораторії">
+      <div className="nav-label">Лабораторії</div>
+      <a className="sibling-link" href="https://sunmeat.github.io/ai_android/"><span className="lab-symbol android"><Smartphone size={17}/></span><span><strong>Android AI Lab</strong><small>APK · Google Play</small></span><ArrowUpRight size={15} aria-hidden="true"/></a>
+      <a className="sibling-link" href="https://sunmeat.github.io/ai_android/firebase/"><span className="lab-symbol firebase"><Database size={17}/></span><span><strong>Firebase AI Lab</strong><small>Vercel · хмарна база</small></span><ArrowUpRight size={15} aria-hidden="true"/></a>
+    </nav>
   </aside>;
 }
 
@@ -147,7 +151,9 @@ function LessonPage({ id, done, onMark }: { id: number; done: number[]; onMark: 
     if (!lesson) return "";
     const raw = marked.parse(lesson.body, { async: false });
     let heading = 0;
-    return raw.replace(/<h([23])>/g, (_, level: string) => `<h${level} id="section-${++heading}">`);
+    return raw.replace(/<h([23])>/g, (_, level: string) => `<h${level} id="section-${++heading}">`)
+      .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Таблиця уроку" tabindex="0"><table>')
+      .replace(/<\/table>/g, "</table></div>");
   }, [lesson]);
   if (!lesson) return <div className="inner-page"><h1>Розділ не знайдено</h1><a href="#course">До програми</a></div>;
   const headingNames = [...lesson.body.matchAll(/^#{2,3} (.+)$/gm)].map(match => match[1]);
@@ -261,6 +267,11 @@ export default function App() {
     window.addEventListener("keydown", keyboard);
     return () => window.removeEventListener("keydown", keyboard);
   }, [mobile, search]);
+  useEffect(() => {
+    if (!mobile) return;
+    const first = document.querySelector<HTMLElement>("#sidebar [aria-current=page], #sidebar .nav-item");
+    first?.focus({ preventScroll: true });
+  }, [mobile]);
   function markDone(lesson: number) {
     setLessonDone(previous => previous.includes(lesson) ? previous.filter(item => item !== lesson) : [...previous, lesson]);
   }
@@ -295,7 +306,11 @@ export default function App() {
         </select><ChevronDown size={13}/>
       </label><InstallControl/></div>
     </header>
-    <div className="layout"><Sidebar route={search.trim() ? "search" : route} done={lessonDone} mobile={mobile} close={() => { setMobile(false); setSearch(""); }}/>
+    <div className="layout"><Sidebar route={search.trim() ? "search" : route} done={lessonDone} mobile={mobile} close={() => {
+        if (mobile) document.getElementById("main-content")?.focus({ preventScroll: true });
+        setMobile(false);
+        setSearch("");
+      }}/>
       {mobile && <button className="mobile-scrim" aria-label="Закрити навігацію" tabIndex={-1} onClick={() => setMobile(false)}/>}
       <main id="main-content" tabIndex={-1}>
         {!search.trim() && <div className="breadcrumb"><a href="#home">Windows AI Lab</a><ChevronRight size={14}/><span>{path}</span></div>}
