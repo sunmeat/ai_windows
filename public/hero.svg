@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 410">
+  <title>Від вебсайту Vercel до Microsoft Store</title>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#edf5ff"/></linearGradient>
+    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#172e57"/><stop offset="1" stop-color="#102445"/></linearGradient>
+    <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#3e9cff"/><stop offset="1" stop-color="#0755d5"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" height="175%" width="165%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#274b85" flood-opacity=".20"/></filter>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#527cdf" opacity=".25"/></pattern>
+  </defs>
+  <style>
+    .motion { animation: dash 5s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -40; } }
+    @media(prefers-reduced-motion: reduce) { .motion { animation: none; } }
+  </style>
+  <path d="M78 321c-79-126 22-210 117-240 96-30 211-13 268 66 59 85-23 209-126 232-102 23-183 7-259-58Z" fill="#93c3ff" opacity=".26"/>
+  <rect x="294" y="39" width="209" height="218" fill="url(#dots)" opacity=".65"/>
+  <g fill="none" stroke="#75a6ef" opacity=".75" stroke-width="1.6">
+    <path class="motion" d="M138 62h275q44 0 44 44v143q0 47-45 47H166q-45 0-45 45v20" stroke-dasharray="4 6"/>
+    <path d="M83 249h27m-14-14v28m353-171h22m-11-11v22M339 358h28m-14-14v28"/>
+    <circle cx="109" cy="202" r="4"/><circle cx="450" cy="254" r="4"/><circle cx="355" cy="55" r="4"/>
+  </g>
+  <g transform="translate(73 48) rotate(-7 125 100)" filter="url(#shadow)">
+    <rect width="249" height="165" rx="15" fill="url(#panel)" stroke="#91b1e0"/>
+    <path d="M0 29h249" stroke="#b7ccef"/>
+    <g fill="#6b93c7"><circle cx="14" cy="15" r="2.5"/><circle cx="23" cy="15" r="2.5"/><circle cx="32" cy="15" r="2.5"/></g>
+    <rect x="48" y="9" width="128" height="12" rx="5" fill="#dfeafa"/>
+    <path d="M31 70l12-19 12 19Z" fill="#193459"/>
+    <text x="64" y="67" font-family="Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#18335b">Vercel Website</text>
+    <rect x="31" y="88" width="178" height="11" rx="4" fill="#cfe3ff"/>
+    <rect x="31" y="110" width="153" height="8" rx="4" fill="#deebfa"/>
+    <rect x="31" y="126" width="90" height="8" rx="4" fill="#deebfa"/>
+  </g>
+  <g transform="translate(169 137) rotate(5 146 100)" filter="url(#shadow)">
+    <rect width="290" height="202" rx="17" fill="url(#screen)" stroke="#4771aa"/>
+    <path d="M0 31h290" stroke="#466188"/>
+    <rect x="14" y="10" width="13" height="12" rx="3" fill="#568fff"/>
+    <text x="34" y="21" font-family="Segoe UI,sans-serif" font-size="12" fill="#f1f8ff">Мої справи</text>
+    <path d="M246 16h9m7-4h8v8h-8m8-9 9 10m0-10-9 10" stroke="#a2bbdc" opacity=".85" fill="none"/>
+    <rect x="14" y="44" width="59" height="142" rx="9" fill="#213f6a"/>
+    <rect x="23" y="57" width="41" height="16" rx="5" fill="#305b92"/>
+    <g fill="#6492c6"><rect x="23" y="82" width="30" height="5" rx="2"/><rect x="23" y="98" width="36" height="5" rx="2"/><rect x="23" y="114" width="25" height="5" rx="2"/></g>
+    <text x="87" y="65" font-family="Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#f2f8ff">Мої справи</text>
+    <g fill="#29496f"><rect x="87" y="77" width="183" height="29" rx="7"/><rect x="87" y="112" width="183" height="29" rx="7"/><rect x="87" y="147" width="183" height="29" rx="7"/></g>
+    <g fill="#d2e5f9" font-family="Segoe UI,sans-serif" font-size="11"><text x="113" y="95">Перевірити PWA</text><text x="113" y="131">Підготувати іконки</text><text x="113" y="166">Опублікувати застосунок</text></g>
+    <path d="m96 91 3 3 5-6m-8 38 3 3 5-6" stroke="#83e6ff" stroke-width="2" fill="none"/>
+    <circle cx="100" cy="162" r="4" stroke="#99bbef" fill="none"/>
+  </g>
+  <g transform="translate(80 249) rotate(-7)" filter="url(#shadow)">
+    <rect width="102" height="44" rx="13" fill="#fff" stroke="#9cbfe8"/>
+    <path d="M14 29V16h6a5 5 0 0 1 0 10h-6m30-10-4 13-4-9-4 9-4-13m20 13 5-13 5 13m-8-4h6" fill="none" stroke="#166bd4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m70 22 5 5 10-11" stroke="#2376dd" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(326 304) rotate(-5 84 31)" filter="url(#shadow)">
+    <rect width="178" height="67" rx="16" fill="url(#panel)" stroke="#a2bde0"/>
+    <rect x="12" y="13" width="40" height="40" rx="11" fill="url(#blue)"/>
+    <path d="M22 29h20v15H22Zm4 0v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/>
+    <text x="62" y="31" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#173359">Microsoft Store</text>
+    <text x="62" y="46" font-family="Segoe UI,sans-serif" font-size="9" fill="#425a7c">Публікація</text>
+  </g>
+</svg>

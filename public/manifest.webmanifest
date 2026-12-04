@@ -1,0 +1,21 @@
+{
+  "id": "/ai_windows/",
+  "name": "Windows AI Lab",
+  "short_name": "Windows AI Lab",
+  "description": "Практичний курс зі створення Windows-застосунків на основі PWA.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0966c3",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Програма курсу", "url": "./#course" },
+    { "name": "Інструменти розробника", "url": "./#tools" }
+  ]
+}
