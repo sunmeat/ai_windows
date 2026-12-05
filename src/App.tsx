@@ -90,7 +90,7 @@ function Sidebar({ route, done, mobile, close }: { route: string; done: number[]
     <nav className="lab-switch" aria-label="Інші лабораторії">
       <div className="nav-label">Лабораторії</div>
       <a className="sibling-link" href="https://sunmeat.github.io/ai_android/"><span className="lab-symbol android"><Smartphone size={17}/></span><span><strong>Android AI Lab</strong><small>APK · Google Play</small></span><ArrowUpRight size={15} aria-hidden="true"/></a>
-      <a className="sibling-link" href="https://sunmeat.github.io/ai_android/firebase/"><span className="lab-symbol firebase"><Database size={17}/></span><span><strong>Firebase AI Lab</strong><small>Vercel · хмарна база</small></span><ArrowUpRight size={15} aria-hidden="true"/></a>
+      <a className="sibling-link" href="https://sunmeat.github.io/ai_database/"><span className="lab-symbol firebase"><Database size={17}/></span><span><strong>Database AI Lab</strong><small>Firebase · SQL · NoSQL</small></span><ArrowUpRight size={15} aria-hidden="true"/></a>
     </nav>
   </aside>;
 }
